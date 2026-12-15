@@ -40,7 +40,7 @@ public final class AirflowClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (openRequested) {
                 openRequested = false;
-                mc.setScreen(new AirflowScreen());
+                mc.gui.setScreen(new AirflowScreen());
             }
             if (config.fusionEnabled && active(mc) && System.currentTimeMillis() >= nextRefresh) {
                 nextRefresh = System.currentTimeMillis() + Math.max(30, config.refreshSeconds) * 1000L;
