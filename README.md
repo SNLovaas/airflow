@@ -1,13 +1,17 @@
 # Airflow (Fabric, Minecraft 26.2+)
-Client-side mod for Hypixel SkyBlock. Type /airflow in game to open the menu.
+Client-side mod for Hypixel SkyBlock.
 
-## Get the .jar
-Option A (no install): create a GitHub repo, upload this folder, open the Actions tab, run "Build jar",
-download the "airflow-jar" artifact. Put the jar in .minecraft/mods next to Fabric API.
-Option B (local): install JDK 25 and Gradle 9.5.1, run `gradle build` here. Jar is in build/libs/airflow-0.1.0.jar.
+- `/airflow` opens the menu, `/airflow move` lets you drag the tracker box.
+- High Class Archfiend Helmet tracker: counts "JACKPOT! ... DOUBLED" and "WOMP WOMP! ... DELETED" chat lines,
+  prices items (Bazaar sell offer, otherwise Auction House lowest BIN) and shows profit/loss.
+- Fusion flip lists (buy order and insta buy): every shard recipe is priced from the Bazaar and ranked by
+  profit per hour, limited by how much the market actually buys and sells (weekly Bazaar volume).
+
+## Build the jar
+Upload this folder to a GitHub repo, open Actions > "Build jar" > Run workflow, then download the "airflow-jar" artifact.
 
 ## Setup
-- Fusion recipes: config/airflow/fusion_recipes.json (or set recipesUrl in config.json).
-  [{"output":"SHARD_X","outputQty":1,"a":"SHARD_A","aQty":2,"b":"SHARD_B","bQty":1}]  (Bazaar product IDs)
-- Archfiend tracker: set rollCost and the regexes in config/airflow/config.json.
-  Turn on "Debug chat logging" in Settings and check latest.log to match the real chat lines.
+- Config: config/airflow/config.json (min item value, rows, lowest BIN URL, tax...).
+- Fusion recipes are bundled and refreshed from skyshards.com every 12 hours (config: fusionDataUrl).
+  Recipe data: SkyShards by Campion (MIT), see assets/airflow/SKYSHARDS_LICENSE.txt.
+- Prices: Hypixel Bazaar + item list (official API), Auction House lowest BIN from api.eliteskyblock.com (config: lowestBinUrl).
